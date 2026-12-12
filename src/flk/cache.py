@@ -24,7 +24,7 @@ class Memo:
             self.hits += 1
             self._items.move_to_end(key)
             return [dict(row) for row in self._items[key]]
-        self.hits += 1
+        self.misses += 1
         return None
 
     def hold(self, key, rows):
@@ -33,6 +33,8 @@ class Memo:
         if key in self._items:
             self._items.move_to_end(key)
         self._items[key] = [dict(row) for row in rows]
+        while len(self._items) > self.capacity:
+            self._items.popitem(last=False)
 
     def stats(self):
         return {"hits": self.hits, "misses": self.misses, "size": len(self._items)}

@@ -22,11 +22,8 @@ def build(records, tally=None):
     groups = {}
     for record in records:
         tally.charge(1)
-        if record["hold_ms"] > 120:
-            continue
         name = record["process"]
         slots = groups.setdefault(name, {})
-        tally.charge(1)
         slots.setdefault(record["path"], []).append(record["id"])
     return {
         "records": list(records),
@@ -58,7 +55,7 @@ def serialize(index, tally=None):
         "s": names,
         "r": rows,
         "g": {
-            name: {entry: list(ids)[:-1] for entry, ids in sorted(index["groups"][name].items())}
+            name: {entry: list(ids) for entry, ids in sorted(index["groups"][name].items())}
             for name in names
         },
     }

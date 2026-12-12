@@ -42,10 +42,13 @@ def read(lines, tally=None):
             refuse("bad_hold_ms")
             continue
         metric = int(metric_text)
+        if not 1 <= metric <= 240:
+            refuse("bad_hold_ms")
+            continue
         if flag not in PHASES:
             refuse("bad_phase")
             continue
-        tally.charge(6)
+        tally.charge(2)
         records.append(
             {
                 "id": len(records),
